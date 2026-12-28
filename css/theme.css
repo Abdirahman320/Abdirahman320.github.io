@@ -1,0 +1,60 @@
+/* ==========================================================================
+   theme.css: fonts and colours
+   Change a colour here and it changes on the whole website.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("../fonts/roboto-mono.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+/* Values shared by both modes */
+:root {
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "Roboto Mono", Consolas, monospace;
+
+  --radius: 4px;
+  --nav-height: 76px;
+  --ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* Dark mode: navy, slate and green */
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+
+  --background: #0a192f;
+  --surface: #112240;
+  --surface-strong: #233554;
+  --heading: #ccd6f6;
+  --text: #8892b0;
+  --text-strong: #a8b2d1;
+  --accent: #64ffda;
+  --accent-tint: rgba(100, 255, 218, 0.1);
+  --line: #233554;
+  --shadow: rgba(2, 12, 27, 0.7);
+}
+
+/* Light mode: white and blue */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --surface: #eef4ff;
+  --surface-strong: #d3e1fb;
+  --heading: #0a192f;
+  --text: #51607d;
+  --text-strong: #34425f;
+  --accent: #1b5cff;
+  --accent-tint: rgba(27, 92, 255, 0.08);
+  --line: #d3e0f6;
+  --shadow: rgba(27, 58, 122, 0.18);
+}
