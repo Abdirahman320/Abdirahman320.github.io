@@ -10,6 +10,11 @@ const zoomButton = document.querySelector("#resume-zoom");
 
 const skipSlide = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Get the resume picture after the rest of the page, so the viewer opens at once.
+window.addEventListener("load", () => {
+  resumeImage.loading = "eager";
+});
+
 /* Open and close --------------------------------------------------------- */
 
 const SLIDE = [

@@ -112,7 +112,8 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.1 }
+  // Start a little before the element reaches the screen, so nothing appears late.
+  { rootMargin: "0px 0px 80px 0px" }
 );
 
 document.querySelectorAll(".reveal, .has-letters").forEach((element) => {

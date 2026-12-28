@@ -239,7 +239,7 @@ button.button:hover {
   align-items: center;
   gap: 14px;
   height: var(--nav-height);
-  padding-inline: clamp(20px, 4vw, 48px);
+  padding-inline: clamp(24px, 4vw, 48px);
 }
 
 .nav-logo {
@@ -393,6 +393,24 @@ button.button:hover {
   background: var(--accent);
   vertical-align: -0.06em;
 }
+
+/* On a phone the typed line always fits on one line, so the page never jumps.
+   Both buttons fit beside each other. */
+@media (max-width: 480px) {
+  .hero-name,
+  .hero-tagline {
+    font-size: clamp(28px, 9.5vw, 38px);
+  }
+
+  .hero .button-group {
+    gap: 12px;
+  }
+
+  .hero .button {
+    padding-inline: clamp(12px, 5vw, 24px);
+  }
+}
+
 
 /* 5. About
    ========================================================================== */
@@ -729,8 +747,14 @@ button.button:hover {
 .contact-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
+  gap: 0 32px;
   font: 400 14px var(--font-mono);
+}
+
+/* Tall enough to tap easily */
+.contact-links .link {
+  padding-block: 13px;
+  background-position: 0 calc(100% - 10px);
 }
 
 .site-footer {
@@ -746,7 +770,9 @@ button.button:hover {
 /* "View code" button beside each heading, and the window shared by the code and the resume */
 .view-code {
   order: 1;
-  margin-left: 16px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: 12px;
   padding: 10px 4px;
   border: 0;
   background: none;

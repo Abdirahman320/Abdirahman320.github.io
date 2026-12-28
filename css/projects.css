@@ -154,6 +154,7 @@
 
 .project-art img {
   position: absolute;
+  background: color-mix(in srgb, var(--tint) 35%, #020c1b); /* seen while the picture loads */
   box-shadow: 0 24px 50px -12px rgba(2, 12, 27, 0.6);
   transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
@@ -255,6 +256,39 @@
   .project.narrow,
   .project.full {
     grid-column: 1 / -1;
+  }
+}
+
+/* Tablet: every card has its text on the left and its picture on the right */
+@media (min-width: 641px) and (max-width: 900px) {
+  .project.wide,
+  .project.narrow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    min-height: 360px;
+  }
+
+  .project.narrow h3 {
+    font-size: 30px;
+  }
+
+  .project.narrow .project-link {
+    margin-top: auto;
+  }
+
+  .narrow .phones img {
+    top: 44px;
+    width: 176px;
+  }
+
+  .narrow .phones img:first-child {
+    top: 64px;
+  }
+
+  .narrow .browser img {
+    top: 56px;
+    left: 6px;
+    width: 560px;
   }
 }
 
