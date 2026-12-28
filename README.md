@@ -22,7 +22,13 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build: open `inde
 
 ## Changing the resume
 
-Replace both files in `resume/`: the PDF, and `resume-page.png`, which is a picture of the same page.
+Replace both files in `resume/`: the PDF, and `resume-page.webp`, which is a picture of the same page.
+
+## Adding a picture
+
+Save it as WebP, about twice as wide as it is shown: 400 px for a phone screen, 900 px for a website. Write its real `width` and `height` in `index.html`, and don't add `loading="lazy"`, because that makes the pictures arrive late. Use `decoding="sync"`, like the other pictures.
+
+`images/me.jpg` stays as a JPG because it is the preview when the link is shared.
 
 ## Credits
 
