@@ -102,31 +102,44 @@
   color: var(--heading);
 }
 
-/* Same look as the outlined buttons on the rest of the page */
+/* The project name is the link, and it covers the whole card */
 .project-link {
-  margin-top: auto;
-  padding: 13px 20px;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  color: var(--accent);
-  font: 400 14px/1.2 var(--font-mono);
-  transition: background-color 0.25s var(--ease);
+  white-space: nowrap; /* keeps the arrow beside the name */
 }
 
-.project:hover .project-link {
-  background: var(--accent-tint);
-}
-
-.project.narrow .project-link {
-  margin-top: 0;
-}
-
-/* The whole card is clickable */
-.project-link::after {
+.project-link::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
+}
+
+/* Small arrow after the name: this card opens a page */
+.project-link::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: 0.35em;
+  background: var(--accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19L19 5M8 5h11v11'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.25s var(--ease);
+}
+
+.project:hover .project-link {
+  color: var(--accent);
+}
+
+.project:hover .project-link::after {
+  transform: translate(3px, -3px);
+}
+
+.project:has(.project-link:hover) {
+  border-color: var(--accent);
+}
+
+.project-link:focus-visible {
+  outline: none;
 }
 
 .project:has(.project-link:focus-visible) {
@@ -245,6 +258,18 @@
   }
 }
 
+/* Text beside a picture sits in the middle of the card */
+@media (min-width: 641px) {
+  .project.wide .project-body,
+  .project.full .project-body {
+    justify-content: center;
+  }
+
+  .project.wide h3 {
+    margin-right: -24px;
+  }
+}
+
 /* Tablet: every card has its text on the left and its picture on the right */
 @media (min-width: 641px) and (max-width: 900px) {
   .project.wide,
@@ -254,12 +279,12 @@
     min-height: 360px;
   }
 
-  .project.narrow h3 {
-    font-size: 30px;
+  .project.narrow .project-body {
+    justify-content: center;
   }
 
-  .project.narrow .project-link {
-    margin-top: auto;
+  .project.narrow h3 {
+    font-size: 30px;
   }
 
   .narrow .phones img {
@@ -278,43 +303,87 @@
   }
 }
 
+/* Phone: the picture is on top, then the text */
 @media (max-width: 640px) {
+  .project-grid {
+    gap: 28px;
+  }
+
+  .project,
   .project.wide,
+  .project.narrow,
   .project.full {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto;
+    min-height: 0;
+    border-radius: 16px;
+  }
+
+  .project-art {
+    order: -1;
+    overflow: hidden;
+    height: 270px;
+    min-height: 0;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 50% 110%, var(--accent-tint), transparent 70%),
+      var(--surface-strong);
   }
 
   .project-body,
   .text-only .project-body {
-    padding: 26px 22px;
+    align-items: stretch;
+    padding: 22px 20px 24px;
   }
 
+  .project h3,
+  .project.narrow h3 {
+    margin-block: 4px 8px;
+    font-size: 26px;
+  }
+
+  .text-only h3 {
+    font-size: 32px;
+  }
+
+  .project .tech-list {
+    margin-block: 16px 0;
+  }
+
+  /* DeynBook: a line between the text and the rules */
   .project-rules {
-    padding: 0 22px 30px;
+    margin-inline: 20px;
+    padding: 20px 0 24px;
+    border-top: 1px solid var(--line);
+    font-size: 17px;
+    line-height: 1.5;
   }
 
-  .project-link {
-    margin-top: 0;
+  /* Both phones stay in the middle of the card, also after a tap */
+  .phones img,
+  .narrow .phones img,
+  .project:hover .phones img {
+    top: 44px;
+    width: 158px;
+    transform: translateX(-22%) rotate(7deg);
   }
 
-  .project-art {
-    min-height: 250px;
+  .phones img:first-child,
+  .narrow .phones img:first-child,
+  .project:hover .phones img:first-child {
+    top: 26px;
+    transform: translateX(-80%) rotate(-5deg);
   }
 
-  .phones img {
-    top: 18px;
-    width: 150px;
-  }
-
-  .phones img:first-child {
-    top: 0;
-  }
-
+  /* The whole website is visible, not only its left side */
   .browser img,
-  .narrow .browser img {
-    top: 0;
-    left: 22px;
-    width: 430px;
+  .narrow .browser img,
+  .project:hover .browser img {
+    top: 28px;
+    left: 20px;
+    width: calc(100% - 40px);
+    border-top-width: 10px;
+    border-radius: 8px;
+    transform: none;
   }
 }
