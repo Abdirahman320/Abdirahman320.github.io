@@ -767,24 +767,6 @@ button.button:hover {
 /* 11. Pop-up windows
    ========================================================================== */
 
-/* "View code" button beside each heading, and the window shared by the code and the resume */
-.view-code {
-  order: 1;
-  min-width: 44px;
-  min-height: 44px;
-  margin-left: 12px;
-  padding: 10px 4px;
-  border: 0;
-  background: none;
-  color: var(--text);
-  font: 400 13px var(--font-mono);
-  cursor: pointer;
-}
-
-.view-code:hover {
-  color: var(--accent);
-}
-
 .dialog {
   width: min(900px, calc(100vw - 32px));
   max-height: 84vh;
@@ -808,23 +790,6 @@ button.button:hover {
 .dialog-header h2 {
   margin-right: auto;
   font-size: 20px;
-}
-
-.dialog pre {
-  overflow: auto;
-  max-height: 60vh;
-  margin: 12px 0 18px;
-  padding: 18px;
-  border-radius: var(--radius);
-  background: var(--background);
-  color: var(--text-strong);
-  font: 400 13px/1.7 var(--font-mono);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.dialog .tag {
-  color: var(--accent);
 }
 
 .email-dialog {
@@ -991,7 +956,7 @@ html:has(.resume-viewer[open]) {
 }
 
 .scroll-word.is-lit {
-  color: var(--heading);
+  color: var(--text-strong);
 }
 
 a .scroll-word.is-lit {

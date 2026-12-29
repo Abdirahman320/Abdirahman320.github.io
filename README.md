@@ -14,7 +14,6 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build: open `inde
 | `js/navigation.js` | Menu, active link and progress bar |
 | `js/experience.js` | Company tabs in Experience |
 | `js/projects.js` | Light and tilt on the project cards |
-| `js/view-code.js` | "View code" button on every section |
 | `js/resume.js` | Full-screen resume viewer |
 | `js/contact.js` | Email window and Mogadishu time |
 | `js/animations.js` | Text animations and scroll reveal |
